@@ -1,0 +1,417 @@
+ <!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Cyber Monday - Gira y Gana</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Roboto:wght@900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --neon-blue: #00f3ff;
+            --neon-pink: #ff00ff;
+            --neon-purple: #bc13fe;
+            --dark-bg: #050510;
+            --wheel-size: 340px; 
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            background-image: 
+                radial-gradient(circle at 50% 30%, rgba(188, 19, 254, 0.15) 0%, rgba(5, 5, 16, 0) 60%),
+                linear-gradient(rgba(5, 5, 16, 0.95), rgba(5, 5, 16, 0.95)),
+                url('https://www.transparenttextures.com/patterns/dark-matter.png');
+            font-family: 'Roboto', sans-serif;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+            text-align: center;
+        }
+
+        header {
+            padding: 25px 10px 10px 10px;
+            z-index: 10;
+        }
+
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.4rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            color: #fff;
+            text-shadow: 0 0 15px var(--neon-blue);
+            line-height: 1;
+            letter-spacing: 1px;
+        }
+
+        h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.9rem;
+            color: var(--neon-pink);
+            letter-spacing: 3px;
+            margin-top: 10px;
+            font-weight: 700;
+            text-shadow: 0 0 5px var(--neon-pink);
+        }
+
+        .wheel-wrapper {
+            position: relative;
+            width: var(--wheel-size);
+            height: var(--wheel-size);
+            margin: 30px auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .wheel-border {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 8px solid var(--neon-blue);
+            box-shadow: 
+                0 0 20px var(--neon-blue), 
+                inset 0 0 20px rgba(0,0,0,0.5);
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        #wheel {
+            width: 92%;
+            height: 92%;
+            border-radius: 50%;
+            position: relative;
+            transition: transform 4s cubic-bezier(0.15, 0, 0.15, 1); 
+            background: conic-gradient(
+                #ff00ff 0% 12.5%, 
+                #121212 12.5% 25%, 
+                #00f3ff 25% 37.5%, 
+                #121212 37.5% 50%, 
+                #bc13fe 50% 62.5%, 
+                #121212 62.5% 75%, 
+                #ff00ff 75% 87.5%, 
+                #121212 87.5% 100%
+            );
+            overflow: hidden;
+            box-shadow: 0 0 10px #000;
+        }
+
+        .segment {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 50%;
+            height: 0;
+            transform-origin: 0 0;
+        }
+
+        .segment-content {
+            position: absolute;
+            top: 0;
+            left: 65px; 
+            transform: translateY(-50%);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: white;
+            font-family: 'Roboto', sans-serif;
+            font-weight: 900;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            white-space: nowrap;
+            text-shadow: 
+                2px 0 0 #000, -2px 0 0 #000, 
+                0 2px 0 #000, 0 -2px 0 #000, 
+                1px 1px 0 #000, -1px -1px 0 #000, 
+                1px -1px 0 #000, -1px 1px 0 #000;
+        }
+
+        .segment-content i {
+            font-size: 1.2rem;
+            filter: drop-shadow(0 0 2px black) drop-shadow(0 0 4px black); 
+            color: #fff;
+        }
+
+        .pointer {
+            position: absolute;
+            top: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+            filter: drop-shadow(0 0 10px var(--neon-pink));
+        }
+        
+        .pointer::after {
+            content: '';
+            display: block;
+            width: 0; 
+            height: 0; 
+            border-left: 25px solid transparent;
+            border-right: 25px solid transparent;
+            border-top: 45px solid var(--neon-pink);
+        }
+
+        .spin-center-btn {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80px;
+            height: 80px;
+            background: #fff;
+            border-radius: 50%;
+            z-index: 5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 30px var(--neon-blue); 
+            cursor: pointer;
+            font-weight: 900;
+            color: #000;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            border: 4px solid var(--dark-bg);
+        }
+
+        .btn-spin-main {
+            margin-top: 25px;
+            padding: 16px 60px;
+            font-size: 1.2rem;
+            background: rgba(0, 243, 255, 0.1);
+            color: var(--neon-blue);
+            border: 2px solid var(--neon-blue);
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            text-transform: uppercase;
+            cursor: pointer;
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.4);
+            border-radius: 50px;
+            transition: 0.2s;
+        }
+
+        .btn-spin-main:active {
+            transform: scale(0.95);
+            background: var(--neon-blue);
+            color: #000;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.95);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            backdrop-filter: blur(5px);
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #1a1a2e 0%, #000 100%);
+            padding: 40px 20px;
+            border-radius: 25px;
+            width: 100%;
+            max-width: 350px;
+            border: 2px solid var(--neon-pink);
+            box-shadow: 0 0 50px rgba(255, 0, 255, 0.2);
+            text-align: center;
+            animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .modal-icon {
+            font-size: 4rem;
+            color: var(--neon-blue);
+            margin-bottom: 15px;
+            animation: bounce 2s infinite;
+            filter: drop-shadow(0 0 10px var(--neon-blue));
+        }
+
+        .prize-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            color: #fff;
+            margin-bottom: 10px;
+            font-weight: bold;
+            line-height: 1.2;
+        }
+
+        .whatsapp-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: linear-gradient(90deg, #25D366, #128C7E);
+            color: white;
+            text-decoration: none;
+            padding: 18px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.4);
+            transition: transform 0.2s;
+            margin-top: 20px;
+            cursor: pointer;
+        }
+        
+        .whatsapp-btn:active { transform: scale(0.98); }
+
+        @keyframes popIn { from { transform: scale(0.5); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+        @keyframes bounce { 0%, 100% {transform: translateY(0);} 50% {transform: translateY(-10px);} }
+
+        @media (max-width: 360px) {
+            :root { --wheel-size: 300px; }
+            .segment-content { left: 55px; font-size: 0.75rem; }
+            .segment-content i { font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>CYBER<br>MONDAY</h1>
+        <h2>GIRA Y GANA</h2>
+    </header>
+
+    <div class="wheel-wrapper">
+        <div class="wheel-border"></div>
+        <div class="pointer"></div>
+        
+        <div id="wheel"></div>
+
+        <div class="spin-center-btn" onclick="spinWheel()">GO!</div>
+    </div>
+
+    <button class="btn-spin-main" onclick="spinWheel()" id="mainSpinBtn">GIRAR AHORA</button>
+
+    <!-- MODAL RESULTADO -->
+    <div class="modal-overlay" id="modal">
+        <div class="modal-content">
+            <div class="modal-icon"><i class="fa-solid fa-gift"></i></div>
+            <h3 style="color:var(--neon-pink); font-family:'Orbitron'; margin-bottom:5px;">¡FELICIDADES!</h3>
+            <div class="prize-title" id="prizeResult">---</div>
+            <p style="color:#bbb; font-size:0.9rem; line-height:1.4;" id="prizeDesc">...</p>
+            
+            <!-- El href se controla via JS para abrir publicidad + whatsapp -->
+            <a href="#" id="waLink" class="whatsapp-btn">
+                <i class="fa-brands fa-whatsapp" style="font-size:1.4rem"></i> RECLAMAR PREMIO
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // TU LINK DE PUBLICIDAD:
+        const AD_URL = "https://www.effectivegatecpm.com/adyqm14u?key=634d73183899e5dcf6128c371567bfe0";
+
+        const prizes = [
+            { icon: "fa-layer-group", label: "PACK 3x1", full: "Pack 3x1 Cursos", desc: "Pagás 1 y llevás 3. ¡Ahorro total!" },
+            { icon: "fa-percent", label: "40% OFF", full: "40% OFF Matrícula", desc: "Descuento directo en tu inscripción." },
+            { icon: "fa-user-plus", label: "2x1 AMIGO", full: "2x1 con Amigo", desc: "Vení con un amigo y pagan solo uno." },
+            { icon: "fa-ticket", label: "GRATIS", full: "Inscripción Gratis", desc: "Matrícula 100% bonificada hoy." },
+            { icon: "fa-tag", label: "30% DESC", full: "30% Descuento", desc: "30% OFF en cualquier curso." },
+            { icon: "fa-crown", label: "PREMIUM", full: "Módulo Premium", desc: "Acceso a contenido VIP sin cargo." },
+            { icon: "fa-star", label: "SORPRESA", full: "Cupón Sorpresa", desc: "Un descuento especial oculto." },
+            { icon: "fa-graduation-cap", label: "50% 2do", full: "50% en 2do Curso", desc: "Mitad de precio en tu próxima cursada." }
+        ];
+
+        const wheel = document.getElementById('wheel');
+        const modal = document.getElementById('modal');
+        const mainBtn = document.getElementById('mainSpinBtn');
+        const waLinkBtn = document.getElementById('waLink');
+        
+        let canSpin = true;
+        const segmentAngle = 360 / prizes.length;
+
+        // Generar segmentos
+        prizes.forEach((prize, index) => {
+            const segment = document.createElement('div');
+            segment.className = 'segment';
+            const rotation = (index * segmentAngle) + (segmentAngle / 2);
+            segment.style.transform = `rotate(${rotation}deg)`;
+
+            const content = document.createElement('div');
+            content.className = 'segment-content';
+            content.innerHTML = `<i class="fa-solid ${prize.icon}"></i> <span>${prize.label}</span>`;
+            
+            segment.appendChild(content);
+            wheel.appendChild(segment);
+        });
+
+        function spinWheel() {
+            if (!canSpin) return;
+            canSpin = false;
+            mainBtn.style.opacity = "0.5";
+            mainBtn.innerText = "GIRANDO...";
+
+            const spins = 5; 
+            const randomOffset = Math.floor(Math.random() * 360);
+            const totalDegrees = (spins * 360) + randomOffset;
+
+            wheel.style.transform = `rotate(-${totalDegrees}deg)`;
+
+            setTimeout(() => {
+                const finalDegree = totalDegrees % 360;
+                const index = Math.floor(((360 - finalDegree + 90) % 360) / segmentAngle);
+                
+                showPrize(prizes[index]);
+            }, 4100);
+        }
+
+        function showPrize(prize) {
+            document.getElementById('prizeResult').innerText = prize.full;
+            document.getElementById('prizeDesc').innerText = prize.desc;
+            
+            // Configurar mensaje de WhatsApp
+            const phone = "543813243213";
+            const msg = `¡Hola! 👋 Jugué a la ruleta Cyber Monday y gané: *${prize.full}*. Quiero usar mi beneficio.`;
+            const finalWaUrl = `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`;
+
+            // --- LÓGICA DE PUBLICIDAD + WHATSAPP ---
+            waLinkBtn.onclick = function(e) {
+                e.preventDefault(); // Evitar comportamiento estándar inmediato
+                
+                // 1. Abrir PUBLICIDAD en pestaña NUEVA
+                window.open(AD_URL, '_blank');
+
+                // 2. Redirigir la pestaña ACTUAL a WHATSAPP
+                // (Se usa un pequeño timeout para asegurar que el navegador registre la apertura de la nueva pestaña primero)
+                setTimeout(() => {
+                    window.location.href = finalWaUrl;
+                }, 100);
+            };
+
+            modal.style.display = "flex";
+            
+            // Efecto confeti
+            for(let i=0; i<50; i++) {
+                const c = document.createElement('div');
+                c.style.position = 'fixed';
+                c.style.left = Math.random()*100+'vw';
+                c.style.top = '-10px';
+                c.style.width = '10px'; c.style.height='10px';
+                c.style.background = Math.random()>.5 ? '#00f3ff' : '#ff00ff';
+                c.style.zIndex = '101';
+                c.style.animation = `fall ${Math.random()*2+1}s linear forwards`;
+                document.body.appendChild(c);
+            }
+        }
+        
+        const style = document.createElement('style');
+        style.innerHTML = `@keyframes fall { to { transform: translateY(100vh) rotate(720deg); opacity:0; } }`;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
